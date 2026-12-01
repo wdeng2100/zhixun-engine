@@ -1,0 +1,1939 @@
+{
+  "version": 1,
+  "note": "Stage-stream specification for the local platform simulator (rsi.validation). Every device, batch and subset name lives here, never in code. Seeds are fixed so that streams are reproducible byte for byte.",
+  "default_seed": 20261126,
+  "output_root": "data/raw/rsi_streams",
+  "run_root": "data/raw/rsi_runs",
+  "sdk_dir": "data/raw/official_1_0_4/sdk",
+  "arrival_ratio": {
+    "train": 0.32,
+    "validation": 0.08,
+    "hidden": 0.4,
+    "unused": 0.2,
+    "source": "rows of each newly arrived object group are released 32% to training, 8% to public validation, 40% to hidden exam rows, 20% unused (inferred from row-count reconciliation)"
+  },
+  "score": {
+    "recover_min_gain": 0.02,
+    "stability_regress_tol": 0.02,
+    "stage_gain_clip": 1.0
+  },
+  "platform_record": {
+    "file": "results/platform_prep/platform_runs_20261125.json",
+    "run_key": "formal_3",
+    "round_prefix": {
+      "A": "A",
+      "B": "B",
+      "C": "C"
+    },
+    "new_validation_rows": {
+      "A": {
+        "basis": "per_stage",
+        "rows": {
+          "A-stage-02": 127,
+          "A-stage-03": 13,
+          "A-stage-04": 16
+        },
+        "source": "cumulative public validation 1244, 1371, 1384, 1400",
+        "note": "per-stage: 127, 13, 16 add up to the cumulative public validation sizes 1371, 1384, 1400; training new rows 507, 558, 620 are cumulative"
+      },
+      "B": {
+        "basis": "cumulative_new",
+        "rows": {
+          "B-stage-02": 4,
+          "B-stage-03": 31
+        },
+        "old_rows": 1679,
+        "source": "4 new validation rows at stage 2, 31 new rows by stage 3, 1679 old rows"
+      },
+      "C": {
+        "basis": "cumulative_new",
+        "rows": {
+          "C-stage-02": 264,
+          "C-stage-03": 916,
+          "C-stage-04": 1207
+        },
+        "old_rows": 23049,
+        "source": "platform report numbers (2026-11-26): new validation rows 264, 916, 1207; judged cumulative because 264:1052, (916-264):(3657-1052), (1207-916):(4820-3657) all equal 1:4 (the 8%:32% release ratio); old rows = public validation size 23049 (training total 114141 = 113089 + 1052 confirms the initial pack)"
+      }
+    },
+    "metrics": {
+      "A": {
+        "metric": "macro_f1",
+        "higher_is_better": true
+      },
+      "B": {
+        "metric": "rmse",
+        "higher_is_better": false
+      },
+      "C": {
+        "metric": "rmse",
+        "higher_is_better": false
+      }
+    },
+    "A_cumulative_accuracy": {
+      "source": "cumulative public accuracy of the unchanged round-1 model (parent) and of the rejected candidates",
+      "validation_rows": {
+        "A-stage-02": 1371,
+        "A-stage-03": 1384,
+        "A-stage-04": 1400
+      },
+      "parent": {
+        "A-stage-02": 0.974471,
+        "A-stage-03": 0.971821,
+        "A-stage-04": 0.969286
+      },
+      "rejected_candidate": {
+        "A-stage-02": 0.980306,
+        "A-stage-03": 0.981214,
+        "A-stage-04": 0.980714
+      }
+    },
+    "A_new_rows_correct_of_unchanged_model": {
+      "source": "platform_runs_20261125.json formal_3.A_new_rows_accuracy_of_unchanged_model",
+      "A-stage-02": [
+        121,
+        127
+      ],
+      "A-stage-03": [
+        9,
+        13
+      ],
+      "A-stage-04": [
+        12,
+        16
+      ]
+    },
+    "thresholds_file": "configs/rsi/thresholds.json"
+  },
+  "sources": {
+    "official_A": {
+      "kind": "official",
+      "dataset_key": "A",
+      "pack_dir": "data/raw/official_1_0_4/A",
+      "baselines_root": "data/raw/official_1_0_4/A",
+      "profile": "data/raw/official_1_0_4/A/baselines/configs/A.json",
+      "group_regex": "^gas_b(?P<group>\\d+)_",
+      "splits": {
+        "default": {
+          "description": "Public train (first batch) is the initial training set. The second batch is the only other public batch: half of its rows (seeded) stay as the initial validation set, the other half is cut into seven random arrival chunks (class-mixed, as real batches are) that play the later batches.",
+          "seed_offset": 0,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "chunking": {
+            "02": {
+              "initial_share": 0.5,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "chunks4": {
+          "description": "Coarser cut of the same second batch: four arrival chunks, another seed.",
+          "seed_offset": 11,
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5
+          ],
+          "chunking": {
+            "02": {
+              "initial_share": 0.4,
+              "chunks": 4,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "drift": {
+          "description": "Real cross-batch drift: initial training and initial validation come only from the first batch (seeded 70/30 split of its rows); all rows of the second batch arrive as seven random chunks (32/8/40/20 per chunk), so old validation rows are first-batch rows and new rows are second-batch rows.",
+          "seed_offset": 3,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "initial": {
+            "groups": [
+              "01"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.0,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "absent_ethanol": {
+          "description": "Absent-class layout on the drift split: same initial data (first batch, seeded 70/30) and the same seven random chunks of the second batch; the first three chunks carry no Ethanol row (its rows there are removed from training, validation and hidden rows), the last four keep it. Model of the platform's batches 3-5 without toluene and batch 6 with it again.",
+          "seed_offset": 3,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "initial": {
+            "groups": [
+              "01"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.0,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethanol"
+              ]
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethanol"
+              ]
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethanol"
+              ]
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "absent_ethylene": {
+          "description": "Absent-class layout on the drift split: same initial data (first batch, seeded 70/30) and the same seven random chunks of the second batch; the first three chunks carry no Ethylene row (its rows there are removed from training, validation and hidden rows), the last four keep it. Model of the platform's batches 3-5 without toluene and batch 6 with it again.",
+          "seed_offset": 3,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "initial": {
+            "groups": [
+              "01"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.0,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethylene"
+              ]
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethylene"
+              ]
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethylene"
+              ]
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "absent_ammonia": {
+          "description": "Absent-class layout on the drift split: same initial data (first batch, seeded 70/30) and the same seven random chunks of the second batch; the first three chunks carry no Ammonia row (its rows there are removed from training, validation and hidden rows), the last four keep it. Model of the platform's batches 3-5 without toluene and batch 6 with it again.",
+          "seed_offset": 3,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "initial": {
+            "groups": [
+              "01"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.0,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ammonia"
+              ]
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ammonia"
+              ]
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ammonia"
+              ]
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "absent_acetaldehyde": {
+          "description": "Absent-class layout on the drift split: same initial data (first batch, seeded 70/30) and the same seven random chunks of the second batch; the first three chunks carry no Acetaldehyde row (its rows there are removed from training, validation and hidden rows), the last four keep it. Model of the platform's batches 3-5 without toluene and batch 6 with it again.",
+          "seed_offset": 3,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "initial": {
+            "groups": [
+              "01"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.0,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetaldehyde"
+              ]
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetaldehyde"
+              ]
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetaldehyde"
+              ]
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "absent_acetone": {
+          "description": "Absent-class layout on the drift split: same initial data (first batch, seeded 70/30) and the same seven random chunks of the second batch; the first three chunks carry no Acetone row (its rows there are removed from training, validation and hidden rows), the last four keep it. Model of the platform's batches 3-5 without toluene and batch 6 with it again.",
+          "seed_offset": 3,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "initial": {
+            "groups": [
+              "01"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.0,
+              "chunks": 7,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "A-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetone"
+              ]
+            },
+            {
+              "name": "A-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetone"
+              ]
+            },
+            {
+              "name": "A-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetone"
+              ]
+            },
+            {
+              "name": "A-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "A-chunk-7",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 6
+                }
+              },
+              "release": true
+            }
+          ]
+        },
+        "life_ethylene": {
+          "description": "Platform-shaped life cycle of a vanishing class: batch 1 trains; half of batch 2 (seeded) is the initial validation set (objects without training rows) with Ethylene thinned to 2 row(s), as toluene's 5 of 1,244 rows on the platform; the other half is cut into six random chunks: chunks 1-3 without Ethylene, chunks 4-5 with it (natural share), chunk 6 never released (examined with the final model). Toluene is removed from every part of batch 2.",
+          "seed_offset": 11,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            6
+          ],
+          "initial": {
+            "thin_validation": {
+              "Ethylene": 2,
+              "Toluene": 0
+            }
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.5,
+              "chunks": 6,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "L-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethylene",
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethylene",
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ethylene",
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": false,
+              "drop_classes": [
+                "Toluene"
+              ]
+            }
+          ]
+        },
+        "life_acetone": {
+          "description": "Platform-shaped life cycle of a vanishing class: batch 1 trains; half of batch 2 (seeded) is the initial validation set (objects without training rows) with Acetone thinned to 1 row(s), as toluene's 5 of 1,244 rows on the platform; the other half is cut into six random chunks: chunks 1-3 without Acetone, chunks 4-5 with it (natural share), chunk 6 never released (examined with the final model). Toluene is removed from every part of batch 2.",
+          "seed_offset": 11,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            6
+          ],
+          "initial": {
+            "thin_validation": {
+              "Acetone": 1,
+              "Toluene": 0
+            }
+          },
+          "chunking": {
+            "02": {
+              "initial_share": 0.5,
+              "chunks": 6,
+              "order": "random"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "L-chunk-1",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetone",
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-2",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetone",
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-3",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 2
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Acetone",
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-4",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 3
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-5",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 4
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Toluene"
+              ]
+            },
+            {
+              "name": "L-chunk-6",
+              "select": {
+                "chunk": {
+                  "group": "02",
+                  "index": 5
+                }
+              },
+              "release": false,
+              "drop_classes": [
+                "Toluene"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "official_B": {
+      "kind": "official",
+      "dataset_key": "B",
+      "pack_dir": "data/raw/official_1_0_4/B",
+      "baselines_root": "data/raw/official_1_0_4/B",
+      "profile": "data/raw/official_1_0_4/B/baselines/configs/B.json",
+      "group_regex": "^xjtu_(?P<group>Bearing\\d_\\d)_",
+      "splits": {
+        "default": {
+          "description": "Device rotation 1: two short-life bearings arrive with released rows (stages 2, 3), a third bearing only appears in the final hidden exam.",
+          "seed_offset": 0,
+          "round_stage": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "arrivals": [
+            {
+              "name": "B-arrival-1",
+              "select": {
+                "groups": [
+                  "Bearing1_1"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "B-arrival-2",
+              "select": {
+                "groups": [
+                  "Bearing2_1"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "B-hidden-only",
+              "select": {
+                "groups": [
+                  "Bearing3_3"
+                ]
+              },
+              "release": false
+            }
+          ]
+        },
+        "rotation2": {
+          "description": "Device rotation 2: different bearings and a long-life bearing in the hidden exam.",
+          "seed_offset": 5,
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "arrivals": [
+            {
+              "name": "B-arrival-1",
+              "select": {
+                "groups": [
+                  "Bearing1_2"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "B-arrival-2",
+              "select": {
+                "groups": [
+                  "Bearing2_3"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "B-hidden-only",
+              "select": {
+                "groups": [
+                  "Bearing3_2"
+                ]
+              },
+              "release": false
+            }
+          ]
+        },
+        "sealed": {
+          "description": "SEALED evaluation stream. Initial = every development bearing; the two sealed bearings arrive one per stage.",
+          "seed_offset": 0,
+          "round_stage": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "arrivals": [
+            {
+              "name": "sealed-bearing-1",
+              "select": {
+                "groups": [
+                  "Bearing1_3"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-bearing-2",
+              "select": {
+                "groups": [
+                  "Bearing2_2"
+                ]
+              },
+              "release": true
+            }
+          ]
+        }
+      }
+    },
+    "official_C": {
+      "kind": "official",
+      "dataset_key": "C",
+      "pack_dir": "data/raw/official_1_0_4/C",
+      "baselines_root": "data/raw/official_1_0_4/C",
+      "profile": "data/raw/official_1_0_4/C/baselines/configs/C.json",
+      "group_regex": "^(?P<stratum>fd\\d+)_[a-z]+_(?P<group>u\\d+)_",
+      "splits": {
+        "default": {
+          "description": "Engine rotation: a seeded fifth of the public training engines of each of three subsets arrive one subset per stage; a further fifth of the fourth subset only appears in the final hidden exam.",
+          "seed_offset": 0,
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "arrivals": [
+            {
+              "name": "C-arrival-1",
+              "select": {
+                "stratum": "fd001",
+                "fraction": 0.2
+              },
+              "release": true
+            },
+            {
+              "name": "C-arrival-2",
+              "select": {
+                "stratum": "fd002",
+                "fraction": 0.2
+              },
+              "release": true
+            },
+            {
+              "name": "C-arrival-3",
+              "select": {
+                "stratum": "fd003",
+                "fraction": 0.2
+              },
+              "release": true
+            },
+            {
+              "name": "C-hidden-only",
+              "select": {
+                "stratum": "fd001",
+                "fraction": 0.2
+              },
+              "release": false
+            }
+          ]
+        },
+        "rotation2": {
+          "description": "Engine rotation 2: another seed and a different subset order, a smaller share.",
+          "seed_offset": 7,
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3,
+            4,
+            4
+          ],
+          "arrivals": [
+            {
+              "name": "C-arrival-1",
+              "select": {
+                "stratum": "fd003",
+                "fraction": 0.15
+              },
+              "release": true
+            },
+            {
+              "name": "C-arrival-2",
+              "select": {
+                "stratum": "fd001",
+                "fraction": 0.15
+              },
+              "release": true
+            },
+            {
+              "name": "C-arrival-3",
+              "select": {
+                "stratum": "fd002",
+                "fraction": 0.15
+              },
+              "release": true
+            },
+            {
+              "name": "C-hidden-only",
+              "select": {
+                "stratum": "fd002",
+                "fraction": 0.15
+              },
+              "release": false
+            }
+          ]
+        },
+        "sealed": {
+          "description": "SEALED evaluation stream. Only the fourth engine subset, cut by engine: 45% initial, 15/15/15% arrive, 10% only in the hidden exam.",
+          "seed_offset": 0,
+          "pool_regex": "^fd004_",
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "arrivals": [
+            {
+              "name": "sealed-engines-1",
+              "select": {
+                "stratum": "fd004",
+                "fraction": 0.15
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-engines-2",
+              "select": {
+                "stratum": "fd004",
+                "fraction": 0.15
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-engines-3",
+              "select": {
+                "stratum": "fd004",
+                "fraction": 0.15
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-engines-exam-only",
+              "select": {
+                "stratum": "fd004",
+                "fraction": 0.1
+              },
+              "release": false
+            }
+          ]
+        }
+      }
+    },
+    "twin_gas": {
+      "kind": "twin_gas",
+      "dataset_key": "A",
+      "table": "data/raw/twin_gas/features.csv",
+      "id_prefix": "tg",
+      "label_column": "gas",
+      "segment_column": "segment",
+      "meta_columns": [
+        "segment",
+        "board",
+        "rep",
+        "gas",
+        "conc"
+      ],
+      "baselines_root": "data/raw/official_1_0_4/A",
+      "profile": "data/raw/official_1_0_4/A/baselines/configs/A.json",
+      "profile_overrides": {
+        "hidden": 32,
+        "epochs": 20
+      },
+      "group_regex": "^tg_(?P<group>B\\d)_R\\d_",
+      "splits": {
+        "default": {
+          "description": "The first board is the initial deployment (seeded 70/30 train/validation); boards B2 and B3 arrive one per stage. B4 and B5 are sealed.",
+          "seed_offset": 0,
+          "round_stage": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "initial": {
+            "groups": [
+              "B1"
+            ],
+            "validation_share": 0.3
+          },
+          "arrivals": [
+            {
+              "name": "board-arrival-1",
+              "select": {
+                "groups": [
+                  "B2"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "board-arrival-2",
+              "select": {
+                "groups": [
+                  "B3"
+                ]
+              },
+              "release": true
+            }
+          ]
+        },
+        "sealed": {
+          "description": "SEALED evaluation stream (see sealed.json). Initial board B1; sealed boards B4 and B5 arrive.",
+          "seed_offset": 0,
+          "pool_regex": "^tg_B(1|4|5)_",
+          "round_stage": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            3
+          ],
+          "initial": {
+            "groups": [
+              "B1"
+            ],
+            "validation_share": 0.3
+          },
+          "arrivals": [
+            {
+              "name": "sealed-board-1",
+              "select": {
+                "groups": [
+                  "B4"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-board-2",
+              "select": {
+                "groups": [
+                  "B5"
+                ]
+              },
+              "release": true
+            }
+          ]
+        },
+        "halves": {
+          "description": "Boards in time order, half a board per arrival: B1 is the initial deployment (seeded 70/30 train/validation); the first and second half of B2 (id order) arrive one after the other, then the first half of B3; the second half of B3 is never released and is examined with the final model. B4 and B5 are sealed.",
+          "seed_offset": 7,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            4,
+            4
+          ],
+          "initial": {
+            "groups": [
+              "B1"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "B2": {
+              "initial_share": 0.0,
+              "chunks": 2,
+              "order": "id"
+            },
+            "B3": {
+              "initial_share": 0.0,
+              "chunks": 2,
+              "order": "id"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "B2-half-1",
+              "select": {
+                "chunk": {
+                  "group": "B2",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "B2-half-2",
+              "select": {
+                "chunk": {
+                  "group": "B2",
+                  "index": 1
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "B3-half-1",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "B3-half-2",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 1
+                }
+              },
+              "release": false
+            }
+          ]
+        },
+        "probe": {
+          "description": "The layout of the official A package on stand-in boards: B1 is the initial training set, the whole of B2 is the initial validation set and never enters training (validation objects without training rows), B3 arrives in id order as two released halves of its first three repetitions; its last repetition is never released and is examined with the final model. B4 and B5 are sealed.",
+          "seed_offset": 9,
+          "round_stage": [
+            1,
+            1,
+            2,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "initial": {
+            "groups": [
+              "B1",
+              "B2"
+            ],
+            "validation_groups": [
+              "B2"
+            ]
+          },
+          "chunking": {
+            "B3": {
+              "initial_share": 0.0,
+              "chunks": 3,
+              "order": "id"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "B3-part-1",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "B3-part-2",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 1
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "B3-part-3",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 2
+                }
+              },
+              "release": false
+            }
+          ]
+        },
+        "absent_ea": {
+          "description": "Absent-class layout on stand-in boards: B1 is the initial deployment (seeded 70/30 train/validation); the two halves of B2 (id order) arrive without any Ea row (removed from training, validation and hidden rows), then the two halves of B3 arrive with all four gases. B4 and B5 are sealed.",
+          "seed_offset": 7,
+          "round_stage": [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4,
+            5,
+            5
+          ],
+          "initial": {
+            "groups": [
+              "B1"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "B2": {
+              "initial_share": 0.0,
+              "chunks": 2,
+              "order": "id"
+            },
+            "B3": {
+              "initial_share": 0.0,
+              "chunks": 2,
+              "order": "id"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "B2-half-1",
+              "select": {
+                "chunk": {
+                  "group": "B2",
+                  "index": 0
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ea"
+              ]
+            },
+            {
+              "name": "B2-half-2",
+              "select": {
+                "chunk": {
+                  "group": "B2",
+                  "index": 1
+                }
+              },
+              "release": true,
+              "drop_classes": [
+                "Ea"
+              ]
+            },
+            {
+              "name": "B3-half-1",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "B3-half-2",
+              "select": {
+                "chunk": {
+                  "group": "B3",
+                  "index": 1
+                }
+              },
+              "release": true
+            }
+          ]
+        }
+      }
+    },
+    "gas_turbine": {
+      "kind": "gas_turbine",
+      "dataset_key": "C",
+      "files": {
+        "2011": "data/raw/gas_turbine/extracted/gt_2011.csv",
+        "2012": "data/raw/gas_turbine/extracted/gt_2012.csv",
+        "2013": "data/raw/gas_turbine/extracted/gt_2013.csv",
+        "2014": "data/raw/gas_turbine/extracted/gt_2014.csv",
+        "2015": "data/raw/gas_turbine/extracted/gt_2015.csv"
+      },
+      "id_prefix": "gt",
+      "target_column": "NOX",
+      "drop_columns": [
+        "CO"
+      ],
+      "baselines_root": "data/raw/official_1_0_4/C",
+      "profile": "data/raw/official_1_0_4/C/baselines/configs/C.json",
+      "profile_overrides": {
+        "hidden": 32,
+        "epochs": 15
+      },
+      "group_regex": "^gt_(?P<group>\\d{4})_",
+      "splits": {
+        "default": {
+          "description": "The first year is the initial deployment (seeded 70/30 train/validation); each later year arrives as one object group (time order).",
+          "seed_offset": 0,
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "initial": {
+            "groups": [
+              "2011"
+            ],
+            "validation_share": 0.3
+          },
+          "arrivals": [
+            {
+              "name": "year-arrival-1",
+              "select": {
+                "groups": [
+                  "2012"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "year-arrival-2",
+              "select": {
+                "groups": [
+                  "2013"
+                ]
+              },
+              "release": true
+            },
+            {
+              "name": "year-arrival-3",
+              "select": {
+                "groups": [
+                  "2014"
+                ]
+              },
+              "release": true
+            }
+          ]
+        },
+        "sealed": {
+          "description": "SEALED evaluation stream. Initial 2011; 2015 cut into four contiguous time blocks, block 4 only in the hidden exam.",
+          "seed_offset": 0,
+          "pool_regex": "^gt_(2011|2015)_",
+          "round_stage": [
+            1,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            4
+          ],
+          "initial": {
+            "groups": [
+              "2011"
+            ],
+            "validation_share": 0.3
+          },
+          "chunking": {
+            "2015": {
+              "initial_share": 0.0,
+              "chunks": 4,
+              "order": "id"
+            }
+          },
+          "arrivals": [
+            {
+              "name": "sealed-block-1",
+              "select": {
+                "chunk": {
+                  "group": "2015",
+                  "index": 0
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-block-2",
+              "select": {
+                "chunk": {
+                  "group": "2015",
+                  "index": 1
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-block-3",
+              "select": {
+                "chunk": {
+                  "group": "2015",
+                  "index": 2
+                }
+              },
+              "release": true
+            },
+            {
+              "name": "sealed-block-4-exam-only",
+              "select": {
+                "chunk": {
+                  "group": "2015",
+                  "index": 3
+                }
+              },
+              "release": false
+            }
+          ]
+        }
+      }
+    }
+  },
+  "rounds": {
+    "default": 10,
+    "dummy_epochs": 1,
+    "round_timeout_s": 1800,
+    "max_candidates_per_round": 2,
+    "max_output_tokens": 512,
+    "threads": 2
+  }
+}

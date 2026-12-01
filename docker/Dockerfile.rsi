@@ -1,0 +1,24 @@
+# rsi harness image: official SDK 1.0.4 entry, rsi package, CPU-only torch. Runs offline.
+# Built by scripts/build_rsi_image.py, which assembles the context (app/, wheels/, sdk/) from an allowlist.
+FROM python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+
+ENV PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# Wheels and the SDK archive are bind-mounted, so they never become an image layer.
+RUN --mount=type=bind,source=wheels,target=/tmp/wheels \
+    --mount=type=bind,source=sdk,target=/tmp/sdk \
+    --mount=type=bind,source=requirements.rsi.txt,target=/tmp/requirements.rsi.txt \
+    pip install --no-index --no-deps --require-hashes --find-links /tmp/wheels -r /tmp/requirements.rsi.txt \
+ && pip install --no-index --no-deps --no-build-isolation /tmp/sdk/contest-harness-sdk-1.0.4.tar.gz \
+ && useradd -m -u 1000 zhixun \
+ && install -d -o zhixun -g zhixun /workspace
+
+WORKDIR /app
+COPY app/ /app/
+RUN python -m compileall -q --invalidation-mode unchecked-hash /app \
+ && python -c "import contest_harness.cli, numpy, scipy.optimize, torch, rsi.harness.submission, rsi.core.training"
+
+ENV PYTHONPATH=/app PYTHONDONTWRITEBYTECODE=1 CONTEST_SUBMISSION=rsi.harness.submission RSI_TORCH_THREADS=1 \
+    OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+USER zhixun
+ENTRYPOINT ["python3", "/app/harness.py"]

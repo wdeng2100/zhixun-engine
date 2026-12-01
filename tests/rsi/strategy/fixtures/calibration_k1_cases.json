@@ -1,0 +1,577 @@
+{
+ "source": "rsi.harness.submission__system_K1 runs of streams official_A__drift and twin_gas__default (rule-based mock model)",
+ "cases": {
+  "A_drift_stage2": {
+   "run": "data/raw/rsi_runs/official_A__drift__20261126/rsi.harness.submission__system_K1/run.json round 3",
+   "recorded": {
+    "tier": "jump",
+    "tier_reasons": [
+     "new/old error ratio 14.36 >= 1.5"
+    ],
+    "evidence": "medium",
+    "eligible": [],
+    "gated": {
+     "plain": "not better than the parent",
+     "class_balance": "not better than the parent"
+    }
+   },
+   "report": {
+    "tier": "jump",
+    "evidence": "medium",
+    "flags": [
+     "temporal_drift",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 14.3571,
+    "rows": {
+     "train": 368,
+     "validation": 148,
+     "new_train": 57,
+     "new_validation": 14
+    },
+    "stage_worse": false
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.93503,
+       "n": 148.0,
+       "macro_f1": 0.93503,
+       "accuracy": 0.966216
+      },
+      "new": {
+       "metric": 0.52,
+       "n": 14.0,
+       "macro_f1": 0.52,
+       "accuracy": 0.785714
+      },
+      "old": {
+       "metric": 0.965556,
+       "n": 134.0,
+       "macro_f1": 0.965556,
+       "accuracy": 0.985075
+      }
+     },
+     "error": {
+      "all": 0.033784,
+      "new": 0.214286,
+      "old": 0.014925
+     },
+     "holdout": 0.071429
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.935822,
+       "n": 148.0,
+       "macro_f1": 0.935822,
+       "accuracy": 0.966216
+      },
+      "new": {
+       "metric": 0.52,
+       "n": 14.0,
+       "macro_f1": 0.52,
+       "accuracy": 0.785714
+      },
+      "old": {
+       "metric": 0.966175,
+       "n": 134.0,
+       "macro_f1": 0.966175,
+       "accuracy": 0.985075
+      }
+     },
+     "error": {
+      "all": 0.033784,
+      "new": 0.214286,
+      "old": 0.014925
+     },
+     "holdout": 0.071429
+    },
+    {
+     "name": "class_balance",
+     "kind": "train",
+     "tool": "class_balance",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.93503,
+       "n": 148.0,
+       "macro_f1": 0.93503,
+       "accuracy": 0.966216
+      },
+      "new": {
+       "metric": 0.52,
+       "n": 14.0,
+       "macro_f1": 0.52,
+       "accuracy": 0.785714
+      },
+      "old": {
+       "metric": 0.965556,
+       "n": 134.0,
+       "macro_f1": 0.965556,
+       "accuracy": 0.985075
+      }
+     },
+     "error": {
+      "all": 0.033784,
+      "new": 0.214286,
+      "old": 0.014925
+     },
+     "holdout": 0.071429
+    }
+   ]
+  },
+  "A_drift_stage3": {
+   "run": "data/raw/rsi_runs/official_A__drift__20261126/rsi.harness.submission__system_K1/run.json round 5",
+   "recorded": {
+    "tier": "jump",
+    "tier_reasons": [
+     "new/old error ratio 4.23 >= 1.5",
+     "plain cuts the new-row error by 50% (> 50%)"
+    ],
+    "evidence": "medium",
+    "eligible": [],
+    "gated": {
+     "plain": "not better than the parent",
+     "class_balance": "not better than the parent"
+    }
+   },
+   "report": {
+    "tier": "jump",
+    "evidence": "medium",
+    "flags": [
+     "regime_columns",
+     "temporal_drift",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 4.2286,
+    "rows": {
+     "train": 425,
+     "validation": 162,
+     "new_train": 57,
+     "new_validation": 14
+    },
+    "stage_worse": false
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.920986,
+       "n": 162.0,
+       "macro_f1": 0.920986,
+       "accuracy": 0.95679
+      },
+      "new": {
+       "metric": 0.693333,
+       "n": 14.0,
+       "macro_f1": 0.693333,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.93503,
+       "n": 148.0,
+       "macro_f1": 0.93503,
+       "accuracy": 0.966216
+      }
+     },
+     "error": {
+      "all": 0.04321,
+      "new": 0.142857,
+      "old": 0.033784
+     },
+     "holdout": 0.071429
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.964379,
+       "n": 162.0,
+       "macro_f1": 0.964379,
+       "accuracy": 0.975309
+      },
+      "new": {
+       "metric": 0.931429,
+       "n": 14.0,
+       "macro_f1": 0.931429,
+       "accuracy": 0.928571
+      },
+      "old": {
+       "metric": 0.966717,
+       "n": 148.0,
+       "macro_f1": 0.966717,
+       "accuracy": 0.97973
+      }
+     },
+     "error": {
+      "all": 0.024691,
+      "new": 0.071429,
+      "old": 0.02027
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "class_balance",
+     "kind": "train",
+     "tool": "class_balance",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.964379,
+       "n": 162.0,
+       "macro_f1": 0.964379,
+       "accuracy": 0.975309
+      },
+      "new": {
+       "metric": 0.931429,
+       "n": 14.0,
+       "macro_f1": 0.931429,
+       "accuracy": 0.928571
+      },
+      "old": {
+       "metric": 0.966717,
+       "n": 148.0,
+       "macro_f1": 0.966717,
+       "accuracy": 0.97973
+      }
+     },
+     "error": {
+      "all": 0.024691,
+      "new": 0.071429,
+      "old": 0.02027
+     },
+     "holdout": 0.0
+    }
+   ]
+  },
+  "A_drift_stage4": {
+   "run": "data/raw/rsi_runs/official_A__drift__20261126/rsi.harness.submission__system_K1/run.json round 6",
+   "recorded": {
+    "tier": "jump",
+    "tier_reasons": [
+     "new/old error ratio 3.31 >= 1.5",
+     "plain cuts the new-row error by 100% (> 50%)"
+    ],
+    "evidence": "medium",
+    "eligible": [],
+    "gated": {
+     "plain": "not better than the parent",
+     "class_balance": "not better than the parent"
+    }
+   },
+   "report": {
+    "tier": "jump",
+    "evidence": "medium",
+    "flags": [
+     "regime_columns",
+     "temporal_drift",
+     "capacity_limited",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 3.3061,
+    "rows": {
+     "train": 482,
+     "validation": 176,
+     "new_train": 57,
+     "new_validation": 14
+    },
+    "stage_worse": false
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.904925,
+       "n": 176.0,
+       "macro_f1": 0.904925,
+       "accuracy": 0.948864
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 14.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.920986,
+       "n": 162.0,
+       "macro_f1": 0.920986,
+       "accuracy": 0.95679
+      }
+     },
+     "error": {
+      "all": 0.051136,
+      "new": 0.142857,
+      "old": 0.04321
+     },
+     "holdout": 0.214286
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.967267,
+       "n": 176.0,
+       "macro_f1": 0.967267,
+       "accuracy": 0.977273
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 14.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.963116,
+       "n": 162.0,
+       "macro_f1": 0.963116,
+       "accuracy": 0.975309
+      }
+     },
+     "error": {
+      "all": 0.022727,
+      "new": 0.0,
+      "old": 0.024691
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "class_balance",
+     "kind": "train",
+     "tool": "class_balance",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.967267,
+       "n": 176.0,
+       "macro_f1": 0.967267,
+       "accuracy": 0.977273
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 14.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.963116,
+       "n": 162.0,
+       "macro_f1": 0.963116,
+       "accuracy": 0.975309
+      }
+     },
+     "error": {
+      "all": 0.022727,
+      "new": 0.0,
+      "old": 0.024691
+     },
+     "holdout": 0.071429
+    }
+   ]
+  },
+  "twin_gas_stage3": {
+   "run": "data/raw/rsi_runs/twin_gas__default__20261126/rsi.harness.submission__system_K1/run.json round 8",
+   "recorded": {
+    "tier": "jump",
+    "tier_reasons": [
+     "new/old error ratio 1.56 >= 1.5",
+     "new-row error clearly worse than the previous stage",
+     "check-up flags new_device (new rows far from the old training rows)"
+    ],
+    "evidence": "medium",
+    "eligible": [],
+    "gated": {
+     "plain": "not better than the parent",
+     "new_weight": "not better than the parent",
+     "history:sim-A-r01-c1": "not better than the parent"
+    }
+   },
+   "report": {
+    "tier": "jump",
+    "evidence": "medium",
+    "flags": [
+     "new_device",
+     "temporal_drift"
+    ],
+    "drift_ratio": 1.5641,
+    "rows": {
+     "train": 214,
+     "validation": 74,
+     "new_train": 51,
+     "new_validation": 13
+    },
+    "stage_worse": true
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.825314,
+       "n": 74.0,
+       "macro_f1": 0.825314,
+       "accuracy": 0.837838
+      },
+      "new": {
+       "metric": 0.593939,
+       "n": 13.0,
+       "macro_f1": 0.593939,
+       "accuracy": 0.769231
+      },
+      "old": {
+       "metric": 0.845012,
+       "n": 61.0,
+       "macro_f1": 0.845012,
+       "accuracy": 0.852459
+      }
+     },
+     "error": {
+      "all": 0.162162,
+      "new": 0.230769,
+      "old": 0.147541
+     },
+     "holdout": 0.230769
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.873353,
+       "n": 74.0,
+       "macro_f1": 0.873353,
+       "accuracy": 0.878378
+      },
+      "new": {
+       "metric": 0.768452,
+       "n": 13.0,
+       "macro_f1": 0.768452,
+       "accuracy": 0.769231
+      },
+      "old": {
+       "metric": 0.894292,
+       "n": 61.0,
+       "macro_f1": 0.894292,
+       "accuracy": 0.901639
+      }
+     },
+     "error": {
+      "all": 0.121622,
+      "new": 0.230769,
+      "old": 0.098361
+     },
+     "holdout": 0.153846
+    },
+    {
+     "name": "new_weight",
+     "kind": "train",
+     "tool": "new_weight",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.850755,
+       "n": 74.0,
+       "macro_f1": 0.850755,
+       "accuracy": 0.851351
+      },
+      "new": {
+       "metric": 0.768452,
+       "n": 13.0,
+       "macro_f1": 0.768452,
+       "accuracy": 0.769231
+      },
+      "old": {
+       "metric": 0.867331,
+       "n": 61.0,
+       "macro_f1": 0.867331,
+       "accuracy": 0.868852
+      }
+     },
+     "error": {
+      "all": 0.148649,
+      "new": 0.230769,
+      "old": 0.131148
+     },
+     "holdout": 0.153846
+    },
+    {
+     "name": "history:sim-A-r01-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.771099,
+       "n": 74.0,
+       "macro_f1": 0.771099,
+       "accuracy": 0.783784
+      },
+      "new": {
+       "metric": 0.546474,
+       "n": 13.0,
+       "macro_f1": 0.546474,
+       "accuracy": 0.692308
+      },
+      "old": {
+       "metric": 0.790657,
+       "n": 61.0,
+       "macro_f1": 0.790657,
+       "accuracy": 0.803279
+      }
+     },
+     "error": {
+      "all": 0.216216,
+      "new": 0.307692,
+      "old": 0.196721
+     },
+     "holdout": null
+    }
+   ]
+  }
+ }
+}

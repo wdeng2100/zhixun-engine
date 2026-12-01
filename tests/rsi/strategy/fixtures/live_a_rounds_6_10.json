@@ -1,0 +1,1206 @@
+{
+ "source": "data/raw/rsi_runs/official_A__default__20261126/rsi.harness.submission__live/run.json (real 27B, thresholds K1)",
+ "rounds": {
+  "6": {
+   "recorded": {
+    "tier": "jump",
+    "tier_reasons": [
+     "new/old error ratio 2.71 >= 1.5",
+     "new-row error clearly worse than the previous stage",
+     "confusion_pair cuts the new-row error by 100% (> 50%)"
+    ],
+    "evidence": "weak",
+    "eligible": [],
+    "blocked": {},
+    "gated": {
+     "plain": "not better than the parent",
+     "confusion_pair": "weak evidence without 5.3 support",
+     "new_weight": "weak evidence without 5.3 support",
+     "history:sim-A-r03-c1": "not better than the parent",
+     "history:sim-A-r01-c1": "not better than the parent"
+    },
+    "submit": []
+   },
+   "selected": "parent",
+   "choose_reply": null,
+   "report": {
+    "tier": "jump",
+    "evidence": "weak",
+    "flags": [
+     "regime_columns",
+     "low_new_share",
+     "temporal_drift",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 2.7122,
+    "rows": {
+     "train": 529,
+     "validation": 643,
+     "new_train": 28,
+     "new_validation": 7
+    },
+    "novelty": {
+     "ratio": 1.049,
+     "new_median": 0.904,
+     "old_median": 0.862
+    }
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.7643,
+       "n": 643.0,
+       "macro_f1": 0.7643,
+       "accuracy": 0.892691
+      },
+      "new": {
+       "metric": 0.5,
+       "n": 7.0,
+       "macro_f1": 0.5,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.765682,
+       "n": 636.0,
+       "macro_f1": 0.765682,
+       "accuracy": 0.894654
+      }
+     },
+     "error": {
+      "all": 0.107309,
+      "new": 0.285714,
+      "old": 0.105346
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.839728,
+       "n": 643.0,
+       "macro_f1": 0.839728,
+       "accuracy": 0.917574
+      },
+      "new": {
+       "metric": 0.5,
+       "n": 7.0,
+       "macro_f1": 0.5,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.842992,
+       "n": 636.0,
+       "macro_f1": 0.842992,
+       "accuracy": 0.919811
+      }
+     },
+     "error": {
+      "all": 0.082426,
+      "new": 0.285714,
+      "old": 0.080189
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "confusion_pair",
+     "kind": "train",
+     "tool": "confusion_pair",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.921855,
+       "n": 643.0,
+       "macro_f1": 0.921855,
+       "accuracy": 0.956454
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.920869,
+       "n": 636.0,
+       "macro_f1": 0.920869,
+       "accuracy": 0.955975
+      }
+     },
+     "error": {
+      "all": 0.043546,
+      "new": 0.0,
+      "old": 0.044025
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "new_weight",
+     "kind": "train",
+     "tool": "new_weight",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.842098,
+       "n": 643.0,
+       "macro_f1": 0.842098,
+       "accuracy": 0.920684
+      },
+      "new": {
+       "metric": 0.666667,
+       "n": 7.0,
+       "macro_f1": 0.666667,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.841346,
+       "n": 636.0,
+       "macro_f1": 0.841346,
+       "accuracy": 0.921384
+      }
+     },
+     "error": {
+      "all": 0.079316,
+      "new": 0.142857,
+      "old": 0.078616
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "history:sim-A-r03-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.745742,
+       "n": 643.0,
+       "macro_f1": 0.745742,
+       "accuracy": 0.880249
+      },
+      "new": {
+       "metric": 0.5,
+       "n": 7.0,
+       "macro_f1": 0.5,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.746667,
+       "n": 636.0,
+       "macro_f1": 0.746667,
+       "accuracy": 0.882075
+      }
+     },
+     "error": {
+      "all": 0.119751,
+      "new": 0.285714,
+      "old": 0.117925
+     },
+     "holdout": null
+    },
+    {
+     "name": "history:sim-A-r01-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.743559,
+       "n": 643.0,
+       "macro_f1": 0.743559,
+       "accuracy": 0.878694
+      },
+      "new": {
+       "metric": 0.5,
+       "n": 7.0,
+       "macro_f1": 0.5,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.744474,
+       "n": 636.0,
+       "macro_f1": 0.744474,
+       "accuracy": 0.880503
+      }
+     },
+     "error": {
+      "all": 0.121306,
+      "new": 0.285714,
+      "old": 0.119497
+     },
+     "holdout": null
+    }
+   ]
+  },
+  "7": {
+   "recorded": {
+    "tier": "mild",
+    "tier_reasons": [
+     "no jump condition holds"
+    ],
+    "evidence": "weak",
+    "eligible": [
+     "confusion_pair",
+     "recency",
+     "plain"
+    ],
+    "blocked": {
+     "history:sim-A-r03-c1": "old-row error +11.6% exceeds +5.0% (mild tier, rule cap)",
+     "history:sim-A-r01-c1": "old-row error +13.0% exceeds +5.0% (mild tier, rule cap)"
+    },
+    "gated": {},
+    "submit": [
+     "confusion_pair",
+     "recency"
+    ]
+   },
+   "selected": "parent",
+   "choose_reply": "{\"choice\":\"parent\",\"reason\":\"Both tool options exceed the +5% old-row error cap, so the safe parent baseline is the only valid choice.\",\"lesson\":{\"symptom\":\"Tool candidates blocked by old-row error cap\",\"action\":\"Select parent baseline when all tools violate mild-tier error constraints\",\"effect\":\"Pr",
+   "report": {
+    "tier": "mild",
+    "evidence": "weak",
+    "flags": [
+     "regime_columns",
+     "low_new_share",
+     "temporal_drift",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 1.3313,
+    "rows": {
+     "train": 557,
+     "validation": 650,
+     "new_train": 28,
+     "new_validation": 7
+    },
+    "novelty": {
+     "ratio": 1.086,
+     "new_median": 0.923,
+     "old_median": 0.85
+    }
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.764248,
+       "n": 650.0,
+       "macro_f1": 0.764248,
+       "accuracy": 0.892308
+      },
+      "new": {
+       "metric": 0.822222,
+       "n": 7.0,
+       "macro_f1": 0.822222,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.7643,
+       "n": 643.0,
+       "macro_f1": 0.7643,
+       "accuracy": 0.892691
+      }
+     },
+     "error": {
+      "all": 0.107692,
+      "new": 0.142857,
+      "old": 0.107309
+     },
+     "holdout": 0.142857
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.86846,
+       "n": 650.0,
+       "macro_f1": 0.86846,
+       "accuracy": 0.929231
+      },
+      "new": {
+       "metric": 0.822222,
+       "n": 7.0,
+       "macro_f1": 0.822222,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.868801,
+       "n": 643.0,
+       "macro_f1": 0.868801,
+       "accuracy": 0.930016
+      }
+     },
+     "error": {
+      "all": 0.070769,
+      "new": 0.142857,
+      "old": 0.069984
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "confusion_pair",
+     "kind": "train",
+     "tool": "confusion_pair",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.887229,
+       "n": 650.0,
+       "macro_f1": 0.887229,
+       "accuracy": 0.950769
+      },
+      "new": {
+       "metric": 0.822222,
+       "n": 7.0,
+       "macro_f1": 0.822222,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.887829,
+       "n": 643.0,
+       "macro_f1": 0.887829,
+       "accuracy": 0.951788
+      }
+     },
+     "error": {
+      "all": 0.049231,
+      "new": 0.142857,
+      "old": 0.048212
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "recency",
+     "kind": "train",
+     "tool": "recency",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.882632,
+       "n": 650.0,
+       "macro_f1": 0.882632,
+       "accuracy": 0.936923
+      },
+      "new": {
+       "metric": 0.822222,
+       "n": 7.0,
+       "macro_f1": 0.822222,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.883058,
+       "n": 643.0,
+       "macro_f1": 0.883058,
+       "accuracy": 0.937792
+      }
+     },
+     "error": {
+      "all": 0.063077,
+      "new": 0.142857,
+      "old": 0.062208
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "history:sim-A-r03-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.745792,
+       "n": 650.0,
+       "macro_f1": 0.745792,
+       "accuracy": 0.88
+      },
+      "new": {
+       "metric": 0.822222,
+       "n": 7.0,
+       "macro_f1": 0.822222,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.745742,
+       "n": 643.0,
+       "macro_f1": 0.745742,
+       "accuracy": 0.880249
+      }
+     },
+     "error": {
+      "all": 0.12,
+      "new": 0.142857,
+      "old": 0.119751
+     },
+     "holdout": null
+    },
+    {
+     "name": "history:sim-A-r01-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.743615,
+       "n": 650.0,
+       "macro_f1": 0.743615,
+       "accuracy": 0.878462
+      },
+      "new": {
+       "metric": 0.822222,
+       "n": 7.0,
+       "macro_f1": 0.822222,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.743559,
+       "n": 643.0,
+       "macro_f1": 0.743559,
+       "accuracy": 0.878694
+      }
+     },
+     "error": {
+      "all": 0.121538,
+      "new": 0.142857,
+      "old": 0.121306
+     },
+     "holdout": null
+    }
+   ]
+  },
+  "8": {
+   "recorded": {
+    "tier": "mild",
+    "tier_reasons": [
+     "no jump condition holds"
+    ],
+    "evidence": "weak",
+    "eligible": [
+     "class_balance",
+     "plain",
+     "confusion_pair"
+    ],
+    "blocked": {
+     "history:sim-A-r03-c1": "old-row error +11.4% exceeds +5.0% (mild tier, rule cap)",
+     "history:sim-A-r01-c1": "old-row error +12.9% exceeds +5.0% (mild tier, rule cap)"
+    },
+    "gated": {},
+    "submit": [
+     "class_balance",
+     "plain"
+    ]
+   },
+   "selected": "parent",
+   "choose_reply": "{\"choice\":\"parent\",\"reason\":\"All tool candidates were blocked by the mild-tier error cap, making the parent baseline the only stable option to prevent regression on existing rows.\",\"lesson\":{\"symptom\":\"Tool candidates blocked by old-row error cap\",\"action\":\"Select parent baseline when all tools viol",
+   "report": {
+    "tier": "mild",
+    "evidence": "weak",
+    "flags": [
+     "regime_columns",
+     "low_new_share",
+     "temporal_drift",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 1.3265,
+    "rows": {
+     "train": 585,
+     "validation": 657,
+     "new_train": 28,
+     "new_validation": 7
+    },
+    "novelty": {
+     "ratio": 1.305,
+     "new_median": 1.093,
+     "old_median": 0.837
+    }
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.763341,
+       "n": 657.0,
+       "macro_f1": 0.763341,
+       "accuracy": 0.891933
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 7.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.764248,
+       "n": 650.0,
+       "macro_f1": 0.764248,
+       "accuracy": 0.892308
+      }
+     },
+     "error": {
+      "all": 0.108067,
+      "new": 0.142857,
+      "old": 0.107692
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.923091,
+       "n": 657.0,
+       "macro_f1": 0.923091,
+       "accuracy": 0.960426
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 7.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.924296,
+       "n": 650.0,
+       "macro_f1": 0.924296,
+       "accuracy": 0.961538
+      }
+     },
+     "error": {
+      "all": 0.039574,
+      "new": 0.142857,
+      "old": 0.038462
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "class_balance",
+     "kind": "train",
+     "tool": "class_balance",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.959862,
+       "n": 657.0,
+       "macro_f1": 0.959862,
+       "accuracy": 0.983257
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 7.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.961226,
+       "n": 650.0,
+       "macro_f1": 0.961226,
+       "accuracy": 0.984615
+      }
+     },
+     "error": {
+      "all": 0.016743,
+      "new": 0.142857,
+      "old": 0.015385
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "confusion_pair",
+     "kind": "train",
+     "tool": "confusion_pair",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.921103,
+       "n": 657.0,
+       "macro_f1": 0.921103,
+       "accuracy": 0.975647
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 7.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.9224,
+       "n": 650.0,
+       "macro_f1": 0.9224,
+       "accuracy": 0.976923
+      }
+     },
+     "error": {
+      "all": 0.024353,
+      "new": 0.142857,
+      "old": 0.023077
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "history:sim-A-r03-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.744964,
+       "n": 657.0,
+       "macro_f1": 0.744964,
+       "accuracy": 0.879756
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 7.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.745792,
+       "n": 650.0,
+       "macro_f1": 0.745792,
+       "accuracy": 0.88
+      }
+     },
+     "error": {
+      "all": 0.120244,
+      "new": 0.142857,
+      "old": 0.12
+     },
+     "holdout": null
+    },
+    {
+     "name": "history:sim-A-r01-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.742853,
+       "n": 657.0,
+       "macro_f1": 0.742853,
+       "accuracy": 0.878234
+      },
+      "new": {
+       "metric": 0.7,
+       "n": 7.0,
+       "macro_f1": 0.7,
+       "accuracy": 0.857143
+      },
+      "old": {
+       "metric": 0.743615,
+       "n": 650.0,
+       "macro_f1": 0.743615,
+       "accuracy": 0.878462
+      }
+     },
+     "error": {
+      "all": 0.121766,
+      "new": 0.142857,
+      "old": 0.121538
+     },
+     "holdout": null
+    }
+   ]
+  },
+  "9": {
+   "recorded": {
+    "tier": "mild",
+    "tier_reasons": [
+     "no jump condition holds"
+    ],
+    "evidence": "weak",
+    "eligible": [
+     "plain",
+     "confusion_pair"
+    ],
+    "blocked": {
+     "history:sim-A-r03-c1": "old-row error +11.3% exceeds +5.0% (mild tier, rule cap)",
+     "history:sim-A-r01-c1": "old-row error +12.7% exceeds +5.0% (mild tier, rule cap)"
+    },
+    "gated": {},
+    "submit": [
+     "plain",
+     "confusion_pair"
+    ]
+   },
+   "selected": "parent",
+   "choose_reply": "{\"choice\":\"parent\",\"reason\":\"All tool candidates are blocked by the mild-tier error cap, so the parent baseline is selected to prevent regression on existing rows.\",\"lesson\":{\"symptom\":\"Tool candidates blocked by old-row error cap\",\"action\":\"Select parent baseline when all tools violate mild-tier er",
+   "report": {
+    "tier": "mild",
+    "evidence": "weak",
+    "flags": [
+     "regime_columns",
+     "low_new_share",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 0.0,
+    "rows": {
+     "train": 613,
+     "validation": 664,
+     "new_train": 28,
+     "new_validation": 7
+    },
+    "novelty": {
+     "ratio": 0.961,
+     "new_median": 0.797,
+     "old_median": 0.829
+    }
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.763853,
+       "n": 664.0,
+       "macro_f1": 0.763853,
+       "accuracy": 0.893072
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.763341,
+       "n": 657.0,
+       "macro_f1": 0.763341,
+       "accuracy": 0.891933
+      }
+     },
+     "error": {
+      "all": 0.106928,
+      "new": 0.0,
+      "old": 0.108067
+     },
+     "holdout": 0.285714
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.952845,
+       "n": 664.0,
+       "macro_f1": 0.952845,
+       "accuracy": 0.978916
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.952658,
+       "n": 657.0,
+       "macro_f1": 0.952658,
+       "accuracy": 0.978691
+      }
+     },
+     "error": {
+      "all": 0.021084,
+      "new": 0.0,
+      "old": 0.021309
+     },
+     "holdout": 0.142857
+    },
+    {
+     "name": "confusion_pair",
+     "kind": "train",
+     "tool": "confusion_pair",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.924093,
+       "n": 664.0,
+       "macro_f1": 0.924093,
+       "accuracy": 0.978916
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.923905,
+       "n": 657.0,
+       "macro_f1": 0.923905,
+       "accuracy": 0.978691
+      }
+     },
+     "error": {
+      "all": 0.021084,
+      "new": 0.0,
+      "old": 0.021309
+     },
+     "holdout": 0.142857
+    },
+    {
+     "name": "history:sim-A-r03-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.745536,
+       "n": 664.0,
+       "macro_f1": 0.745536,
+       "accuracy": 0.881024
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.744964,
+       "n": 657.0,
+       "macro_f1": 0.744964,
+       "accuracy": 0.879756
+      }
+     },
+     "error": {
+      "all": 0.118976,
+      "new": 0.0,
+      "old": 0.120244
+     },
+     "holdout": null
+    },
+    {
+     "name": "history:sim-A-r01-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.743457,
+       "n": 664.0,
+       "macro_f1": 0.743457,
+       "accuracy": 0.879518
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.742853,
+       "n": 657.0,
+       "macro_f1": 0.742853,
+       "accuracy": 0.878234
+      }
+     },
+     "error": {
+      "all": 0.120482,
+      "new": 0.0,
+      "old": 0.121766
+     },
+     "holdout": null
+    }
+   ]
+  },
+  "10": {
+   "recorded": {
+    "tier": "jump",
+    "tier_reasons": [
+     "new/old error ratio 2.67 >= 1.5",
+     "new-row error clearly worse than the previous stage",
+     "plain cuts the new-row error by 100% (> 50%)"
+    ],
+    "evidence": "weak",
+    "eligible": [],
+    "blocked": {},
+    "gated": {
+     "plain": "weak evidence without 5.3 support",
+     "class_balance": "weak evidence without 5.3 support",
+     "confusion_pair": "weak evidence without 5.3 support",
+     "history:sim-A-r03-c1": "not better than the parent",
+     "history:sim-A-r01-c1": "not better than the parent"
+    },
+    "submit": []
+   },
+   "selected": "parent",
+   "choose_reply": null,
+   "report": {
+    "tier": "jump",
+    "evidence": "weak",
+    "flags": [
+     "regime_columns",
+     "low_new_share",
+     "temporal_drift",
+     "confusion_pair",
+     "class_imbalance"
+    ],
+    "drift_ratio": 2.672,
+    "rows": {
+     "train": 641,
+     "validation": 671,
+     "new_train": 28,
+     "new_validation": 7
+    },
+    "novelty": {
+     "ratio": 1.023,
+     "new_median": 0.841,
+     "old_median": 0.822
+    }
+   },
+   "results": [
+    {
+     "name": "parent",
+     "kind": "parent",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.763015,
+       "n": 671.0,
+       "macro_f1": 0.763015,
+       "accuracy": 0.891207
+      },
+      "new": {
+       "metric": 0.625,
+       "n": 7.0,
+       "macro_f1": 0.625,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.763853,
+       "n": 664.0,
+       "macro_f1": 0.763853,
+       "accuracy": 0.893072
+      }
+     },
+     "error": {
+      "all": 0.108793,
+      "new": 0.285714,
+      "old": 0.106928
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "plain",
+     "kind": "train",
+     "tool": "plain",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.954836,
+       "n": 671.0,
+       "macro_f1": 0.954836,
+       "accuracy": 0.980626
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.954498,
+       "n": 664.0,
+       "macro_f1": 0.954498,
+       "accuracy": 0.980422
+      }
+     },
+     "error": {
+      "all": 0.019374,
+      "new": 0.0,
+      "old": 0.019578
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "class_balance",
+     "kind": "train",
+     "tool": "class_balance",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.959007,
+       "n": 671.0,
+       "macro_f1": 0.959007,
+       "accuracy": 0.983607
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.958784,
+       "n": 664.0,
+       "macro_f1": 0.958784,
+       "accuracy": 0.983434
+      }
+     },
+     "error": {
+      "all": 0.016393,
+      "new": 0.0,
+      "old": 0.016566
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "confusion_pair",
+     "kind": "train",
+     "tool": "confusion_pair",
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.954975,
+       "n": 671.0,
+       "macro_f1": 0.954975,
+       "accuracy": 0.977645
+      },
+      "new": {
+       "metric": 1.0,
+       "n": 7.0,
+       "macro_f1": 1.0,
+       "accuracy": 1.0
+      },
+      "old": {
+       "metric": 0.95472,
+       "n": 664.0,
+       "macro_f1": 0.95472,
+       "accuracy": 0.97741
+      }
+     },
+     "error": {
+      "all": 0.022355,
+      "new": 0.0,
+      "old": 0.02259
+     },
+     "holdout": 0.0
+    },
+    {
+     "name": "history:sim-A-r03-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.745166,
+       "n": 671.0,
+       "macro_f1": 0.745166,
+       "accuracy": 0.879285
+      },
+      "new": {
+       "metric": 0.625,
+       "n": 7.0,
+       "macro_f1": 0.625,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.745536,
+       "n": 664.0,
+       "macro_f1": 0.745536,
+       "accuracy": 0.881024
+      }
+     },
+     "error": {
+      "all": 0.120715,
+      "new": 0.285714,
+      "old": 0.118976
+     },
+     "holdout": null
+    },
+    {
+     "name": "history:sim-A-r01-c1",
+     "kind": "history",
+     "tool": null,
+     "ok": true,
+     "qualified": true,
+     "metrics": {
+      "all": {
+       "metric": 0.743098,
+       "n": 671.0,
+       "macro_f1": 0.743098,
+       "accuracy": 0.877794
+      },
+      "new": {
+       "metric": 0.625,
+       "n": 7.0,
+       "macro_f1": 0.625,
+       "accuracy": 0.714286
+      },
+      "old": {
+       "metric": 0.743457,
+       "n": 664.0,
+       "macro_f1": 0.743457,
+       "accuracy": 0.879518
+      }
+     },
+     "error": {
+      "all": 0.122206,
+      "new": 0.285714,
+      "old": 0.120482
+     },
+     "holdout": null
+    }
+   ]
+  }
+ }
+}

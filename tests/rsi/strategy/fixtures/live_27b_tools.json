@@ -1,0 +1,40 @@
+{
+ "source": "real 27B replies: data/raw/rsi_runs/newtool_probe.json records[].code and official_A live run rounds 9-10 call-2",
+ "replies": {
+  "probe_drift_aware_focal": {
+   "code": "def train_tool(parent, train, api):\n    y = train.y\n    classes = api.np.unique(y)\n    counts = api.np.bincount(y, minlength=len(classes))\n    cw = 1.0 / (counts + 1e-6)\n    cw = cw / cw.sum() * len(classes)\n    plan = api.TrainPlan(\n        tool='drift_aware_focal',\n        params={'gamma': 2.0},\n        epochs=8,\n        class_weight=cw,\n        loss={'kind': 'focal', 'gamma': 2.0},\n        early_stop={'source': 'holdout', 'fraction': 0.2, 'patience': 3}\n    )\n    return api.train(parent, train, plan)\n",
+   "recorded": {
+    "stage": "run",
+    "problems": [
+     "child failed:   File \"rsi/core/training.py\", line 78, in _check_plan |     raise ValueError(\"loss kind must be 'default' or 'asymmetric'\") | ValueError: loss kind must be 'default' or 'asymmetric'"
+    ]
+   }
+  },
+  "probe_confusion_pair_focal": {
+   "code": "def train_tool(parent, train, api):\n    y = train.y\n    n = len(y)\n    sw = api.np.ones(n)\n    sw[train.new] = 3.0\n    cw = api.np.ones(max(y) + 1)\n    cw[y] = 1.0\n    plan = api.TrainPlan(\n        tool='confusion_pair_focal',\n        params={'gamma': 2.5},\n        epochs=8,\n        sample_weight=sw,\n        class_weight=cw,\n        loss={'kind': 'asymmetric', 'over': 1.5, 'under': 0.8},\n        early_stop={'source': 'holdout', 'fraction': 0.2, 'patience': 3}\n    )\n    return api.train(parent, train, plan)\n",
+   "recorded": {
+    "stage": "run",
+    "problems": [
+     "child failed:   File \"rsi/core/training.py\", line 81, in _check_plan |     raise ValueError(\"asymmetric loss is only defined for regression\") | ValueError: asymmetric loss is only defined for regression"
+    ]
+   }
+  },
+  "probe_regime_confusion_focal": {
+   "code": "def train_tool(parent, train, api):\n    n = len(train.y)\n    w = api.np.ones(n)\n    w[train.new] = 3.0\n    y = train.y\n    mask = (y == 0) | (y == 1)\n    w[mask] *= 1.5\n    plan = api.TrainPlan(\n        tool='regime_confusion_focal',\n        params={},\n        epochs=6,\n        sample_weight=w,\n        loss={'kind': 'asymmetric', 'over': 1.5, 'under': 0.8},\n        l2sp=1e-3\n    )\n    return api.train(parent, train, plan)\n",
+   "recorded": {
+    "stage": "run",
+    "problems": [
+     "child failed:   File \"rsi/core/training.py\", line 81, in _check_plan |     raise ValueError(\"asymmetric loss is only defined for regression\") | ValueError: asymmetric loss is only defined for regression"
+    ]
+   }
+  },
+  "A9": {
+   "reply": "# name: asymmetric_confusion_focal\n# hypothesis: Applying asymmetric loss with focal weighting to the confused pair will reduce misclassification of Ethanol and Ethylene.\n```python\ndef train_tool(parent, train, api):\n    y = train.y\n    w = api.np.ones(len(y))\n    mask = (y == 0) | (y == 1)\n    w[mask] = 2.0\n    plan = api.TrainPlan(\n        tool='asymmetric_confusion_focal',\n        params={},\n        epochs=5,\n        sample_weight=w,\n        loss={'kind': 'asymmetric', 'over': 1.5, 'under': 1.0}\n    )\n    return api.train(parent, train, plan)\n```",
+   "completion_tokens": 169
+  },
+  "A10": {
+   "reply": "# name: drift_regime_focal\n# hypothesis: Combining temporal drift weighting with focal loss on the confused pair will improve macro F1 by focusing on hard, recent samples.\n```python\ndef train_tool(parent, train, api):\n    y = train.y\n    new = train.new\n    w = api.np.where(new, 3.0, 1.0)\n    w[y == 0] *= 1.5\n    w[y == 1] *= 1.5\n    plan = api.TrainPlan(\n        tool='drift_regime_focal',\n        params={},\n        epochs=8,\n        sample_weight=w,\n        loss={'kind': 'asymmetric', 'over': 1.5, 'under': 1.0},\n        early_stop={'source': 'holdout', 'fraction': 0.2, 'patience': 3}\n    )\n    return api.train(parent, train, plan)\n```",
+   "completion_tokens": 213
+  }
+ }
+}

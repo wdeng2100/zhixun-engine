@@ -1,0 +1,73 @@
+{
+  "drift_ratio": 1.5,
+  "stage_worsen_ratio": 1.5,
+  "mild_old_tolerance": 0.05,
+  "jump_old_cap": 2.0,
+  "jump_new_gain": 0.2,
+  "evidence_strong": 30,
+  "evidence_medium": 10,
+  "max_submit": 2,
+  "platform_rel_tol": 0.001,
+  "platform_abs_tol": 1e-06,
+  "holdout_fraction": 0.25,
+  "holdout_min_rows": 4,
+  "round_budget_s": 420,
+  "reserve_s": 45,
+  "weak_gain": 0.005,
+  "max_experiments": 2,
+  "prompt_chars": 2000,
+  "plan_tokens": 400,
+  "choose_tokens": 300,
+  "confirm_tokens": 120,
+  "code_tokens": 900,
+  "max_new_tools": 2,
+  "new_tool_timeout_s": 90,
+  "new_tool_memory_mb": 1024,
+  "new_tool_max_chars": 4000,
+  "large_new_gain": 0.5,
+  "novelty_ratio": 1.5,
+  "weak_shrink": false,
+  "shrink_alphas": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "mild_old_rule": "cap",
+  "mild_tradeoff_k": 1.0,
+  "shrink_evidence": [
+    "weak"
+  ],
+  "code_prompt_chars": 2600,
+  "mild_rank": "strong",
+  "jump_rule": "tradeoff",
+  "jump_tradeoff_k": 1.0,
+  "tool_margin": 0.005,
+  "new_focus": true,
+  "new_focus_tool": "new_weight",
+  "new_focus_param": 10,
+  "new_focus_max_share": 0.15,
+  "new_focus_variants": [
+    {
+      "label": "gentle",
+      "tool": "new_weight",
+      "param": 10,
+      "epochs": 2,
+      "lr_scale": 0.1
+    },
+    {
+      "label": "strong",
+      "tool": "new_weight",
+      "param": 10,
+      "epochs": 5,
+      "lr_scale": 1.0
+    }
+  ],
+  "own_adam_steps": false,
+  "interpolate_select": "validation",
+  "regime_rule": "legacy",
+  "mild_old_floor": 0,
+  "notebook": true,
+  "disabled_tools": [],
+  "strategy_layer": true
+}

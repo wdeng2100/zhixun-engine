@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "status": "approved",
+  "approved_at": "2026-11-26",
+  "note": "Approved on 2026-11-26 after review of the proposal; twin_gas widened from board B5 to boards B4 and B5. Sealed rows are still dropped by id before any feature or label is parsed in every ordinary build. Sealed evaluation must be requested explicitly (include_sealed=True) and is not run before the system is frozen; it is run once.",
+  "rule": "A sealed part is a whole object group (board, calendar year, set of bearings, engine subset) so that no row of the same physical object can leak into development. Developers may not tune thresholds, tools or prompts on it.",
+  "items": {
+    "twin_gas": {
+      "id_regex": "^tg_B[45]_",
+      "boundary": "All rows of sensor boards B4 and B5 (2 repetitions each, 80 measurements each, 160 rows). B1 to B3 (160 measurements each) stay for development and control streams.",
+      "reason": "A board is the unit of object shift in this data (board-to-board difference is the design purpose of the data). The two last boards are removed together so that development keeps three complete boards: B1 as the initial deployment and B2, B3 as arrivals.",
+      "limitation": "Small groups (80 rows per board): released rows per stage are in the dozens, so evidence strength is weak by design."
+    },
+    "gas_turbine": {
+      "id_regex": "^gt_2015_",
+      "boundary": "All rows of the last calendar year (2015, 7,384 hourly rows).",
+      "reason": "The last year is the furthest point in time from the initial deployment year (2011), so it measures the accumulated drift after the system has followed three earlier years. Time order forbids using it for anything else during development.",
+      "limitation": "Single object (one turbine); results describe time drift only, not device-to-device shift."
+    },
+    "official_B": {
+      "id_regex": "^xjtu_(Bearing1_3|Bearing2_2)_",
+      "boundary": "Bearing1_3 and Bearing2_2 of the official public package: 158 + 161 = 319 snapshot rows from the public training split.",
+      "reason": "One short-life bearing from each of the two operating-condition families that have arrivals in development rotations (family 1 and family 2), neither of which is an arrival or a hidden-only bearing in the default or rotation2 splits (arrivals use Bearing1_1, Bearing2_1, Bearing3_3, Bearing1_2, Bearing2_3, Bearing3_2). Short-life bearings are the type whose arrival caused the large new-object errors on the platform.",
+      "limitation": "Only two bearings; the sealed evaluation is an arrival test with a handful of released rows, which the platform record shows to be the real situation (4 new validation rows)."
+    },
+    "official_C": {
+      "id_regex": "^fd004_",
+      "boundary": "The whole fourth engine subset of the official public package (public training 43,396 rows and public validation 8,703 rows).",
+      "reason": "A complete subset has its own operating conditions and fault modes, the closest local analogue of the unseen same-field data promised for the final ranking. The platform already treats the fourth subset as hidden-only (new engines only in the exam).",
+      "limitation": "Development streams for C then contain only the first three subsets, so tools cannot be tuned on the six-condition subset."
+    }
+  },
+  "evaluation": {
+    "frozen_code": "f21fdf1f",
+    "protocol": "Run once per source. System = rsi.harness.submission with simulated model and thresholds K1; controls = static model and plain continuation (one official epoch per round, always adopted). 10 rounds, seed 20261126, same data and start for the three arms. A run that produced any measurement counts; only an infrastructure crash with no measurement may be restarted, and the restart is recorded in the ledger.",
+    "streams": {
+      "twin_gas": "initial B1 (same as development); sealed boards B4 and B5 arrive at stages 2 and 3",
+      "gas_turbine": "initial 2011 (same as development); 2015 cut into four contiguous time blocks: blocks 1-3 arrive at stages 2-4, block 4 appears only in the final hidden exam",
+      "official_B": "initial = all development bearings (public train without the two sealed ones plus the public validation bearings); Bearing1_3 arrives at stage 2, Bearing2_2 at stage 3",
+      "official_C": "only the fourth engine subset, cut by engine: about 45% initial, 15% / 15% / 15% arrive at stages 2-4, 10% only in the final hidden exam"
+    },
+    "criteria_text": [
+      "实验完成：四条流都按预定方案跑满 10 轮、报告各阶段结果，没有未解释的失败轮次。",
+      "泛化成立 1：四条流里系统对普通续训的平均提升为正的至少 3 条。",
+      "泛化成立 2：终点隐藏考题上系统不差于普通续训的至少 3 条。",
+      "泛化成立 3：任一条流里系统比携入模型差 2% 以上的阶段不超过 1 个。",
+      "泛化成立 4：四条流合计，系统对静态的平均提升为正。",
+      "汇报同时给出每条流的隐藏行数、各阶段明细、CPU、调用与模拟模型的局限；不做事后换口径。"
+    ],
+    "criteria": {
+      "min_streams_positive_vs_plain": 3,
+      "min_streams_terminal_not_worse_than_plain": 3,
+      "max_degraded_stages_per_stream": 1,
+      "degrade_tolerance": 0.02,
+      "mean_vs_static_positive": true
+    },
+    "ledger": "data/raw/rsi_runs/sealed_ledger.json"
+  }
+}
